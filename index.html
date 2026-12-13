@@ -63,7 +63,7 @@ Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14 })
 scene.add(sun);
 
 const home = new THREE.Group();
-home.position.set(-3.95, 0, -7.6);
+home.position.set(-3.93, 0, -8.5);
 scene.add(home);
 const walls = new THREE.Group();
 home.add(walls);
@@ -130,48 +130,49 @@ function room(name, area, x1, x2, z1, z2, mat, label = true, cls = '') {
   home.add(o); labels.push(o);
 }
 
-// ---- Floors (x: west→east, z: north→south, metres) ----
-room('Yatak Odası 1', '11,07', 0, 2.9, 0, 3.8, M.wood);
-room('Giyinme Odası', '4,18', 2.9, 4.6, 0, 2.4, M.wood);
-room('Ebeveyn Yatak', '10,78', 4.6, 7.9, 0, 3.3, M.wood);
-room('Koridor', '4,27', 2.9, 4.1, 2.4, 7.5, M.hall);
-room('', '', 4.1, 4.6, 2.4, 3.3, M.hall, false);
-room('Banyo', '3,58', 4.1, 5.9, 3.3, 5.3, M.tile);
-room('E. Banyo', '3,97', 5.9, 7.9, 3.3, 5.3, M.tile);
-room('Yatak Odası 2', '10,76', 0, 2.9, 3.8, 7.5, M.wood);
-room('Giriş Holü', '10,66', 4.1, 7.9, 5.3, 8.1, M.hall);
-room('Salon', '30,50', 0, 4.1, 7.5, 15, M.wood);
-room('Mutfak', '11,86', 4.1, 7.9, 8.1, 11.2, M.tile);
-room('Balkon 3', '7,42', 4.1, 7.9, 11.2, 13.2, M.balc);
-room('Balkon 2', '1,19', 0, 4.1, 15, 15.35, M.balc, false);
-room('Balkon 1', '0,48', -0.32, 0, 9.5, 11.0, M.balc, false);
+// ---- Floors (x: west→east, z: north→south, metres; broşür görselinin oranlarına göre) ----
+room('Yatak Odası 1', '11,07', 0, 2.85, 0, 4.4, M.wood);
+room('Giyinme Odası', '4,18', 2.85, 4.85, 0, 2.6, M.wood);
+room('Ebeveyn Yatak', '10,78', 4.85, 7.85, 0, 3.5, M.wood);
+room('Koridor', '4,27', 2.85, 4.1, 2.6, 8.4, M.hall);
+room('', '', 4.1, 4.85, 2.6, 3.5, M.hall, false);
+room('Banyo', '3,58', 4.1, 5.7, 3.5, 5.8, M.tile);
+room('E. Banyo', '3,97', 5.7, 7.85, 3.5, 5.8, M.tile);
+room('Yatak Odası 2', '10,76', 0, 2.85, 4.4, 8.4, M.wood);
+room('Giriş Holü', '10,66', 4.1, 7.85, 5.8, 8.4, M.hall);
+room('', '', 4.85, 7.85, 8.4, 9.6, M.hall, false);
+room('Salon', '30,50', 0, 4.85, 8.4, 15.4, M.wood);
+room('Mutfak', '11,86', 4.85, 7.85, 9.6, 14.4, M.tile);
+room('Balkon 3', '7,42', 4.85, 7.85, 14.4, 17.0, M.balc);
+room('Balkon 2', '1,19', 0, 4.85, 15.4, 15.75, M.balc, false);
+room('Balkon 1', '0,48', -0.35, 0, 8.9, 10.4, M.balc, false);
 
 // ---- Exterior walls ----
-wall('x', 0, 0, 7.9, EXT, [[1.45, 1.4, 'win'], [3.75, 0.6, 'win'], [6.25, 1.6, 'win']]);
-wall('z', 0, 0, 15, EXT, [[1.9, 1.4, 'win'], [5.65, 1.4, 'win'], [10.25, 0.8, 'gdoor'], [12.8, 1.8, 'win']]);
-wall('z', 7.9, 0, 11.2, EXT, [[1.65, 1.4, 'win'], [4.3, 0.6, 'win'], [6.7, 1.0, 'front'], [9.65, 1.2, 'win']]);
-wall('x', 11.2, 4.1, 7.9, EXT, [[4.9, 0.9, 'gdoor'], [6.7, 1.4, 'win']]);
-wall('z', 4.1, 11.2, 15, EXT, [[13.1, 1.6, 'win']]);
-wall('x', 15, 0, 4.1, EXT, [[2.05, 2.4, 'gdoor']]);
+wall('x', 0, 0, 7.85, EXT, [[1.4, 1.4, 'win'], [3.85, 0.6, 'win'], [6.35, 1.6, 'win']]);
+wall('z', 0, 0, 15.4, EXT, [[2.0, 1.4, 'win'], [6.4, 1.4, 'win'], [9.65, 0.8, 'gdoor'], [12.5, 2.0, 'win']]);
+wall('z', 7.85, 0, 14.4, EXT, [[1.7, 1.4, 'win'], [4.6, 0.6, 'win'], [7.4, 1.0, 'front'], [11.8, 1.2, 'win']]);
+wall('x', 14.4, 4.85, 7.85, EXT, [[5.6, 0.9, 'gdoor'], [7.0, 1.2, 'win']]);
+wall('z', 4.85, 14.4, 15.4, EXT);
+wall('x', 15.4, 0, 4.85, EXT, [[2.4, 2.6, 'gdoor']]);
 
 // ---- Interior walls ----
-wall('x', 3.8, 0, 2.9, INT);
-wall('z', 2.9, 0, 2.4, INT);
-wall('z', 2.9, 2.4, 7.5, INT, [[3.1, 0.85, 'door'], [4.7, 0.85, 'door']]);
-wall('x', 2.4, 2.9, 4.6, INT);
-wall('z', 4.6, 0, 3.3, INT, [[1.4, 0.8, 'door'], [2.85, 0.75, 'door']]);
-wall('x', 3.3, 4.1, 7.9, INT, [[6.9, 0.7, 'door']]);
-wall('z', 4.1, 3.3, 5.3, INT, [[4.3, 0.7, 'door']]);
-wall('z', 5.9, 3.3, 5.3, INT);
-wall('x', 5.3, 4.1, 7.9, INT);
-wall('x', 7.5, 0, 2.9, INT);
-wall('z', 4.1, 8.1, 11.2, INT);
-wall('x', 8.1, 4.1, 7.9, INT, [[5.0, 0.9, 'door']]);
+wall('z', 2.85, 0, 2.6, INT);
+wall('z', 2.85, 2.6, 8.4, INT, [[3.6, 0.85, 'door'], [5.2, 0.85, 'door']]);
+wall('x', 4.4, 0, 2.85, INT);
+wall('x', 8.4, 0, 2.85, INT);
+wall('x', 2.6, 2.85, 4.85, INT);
+wall('z', 4.85, 0, 3.5, INT, [[1.3, 0.8, 'door'], [3.05, 0.75, 'door']]);
+wall('x', 3.5, 4.1, 7.85, INT, [[6.8, 0.7, 'door']]);
+wall('z', 4.1, 3.5, 5.8, INT, [[4.6, 0.7, 'door']]);
+wall('z', 5.7, 3.5, 5.8, INT);
+wall('x', 5.8, 4.1, 7.85, INT);
+wall('z', 4.85, 9.6, 14.4, INT);
+wall('x', 9.6, 4.85, 7.85, INT, [[6.0, 0.9, 'door']]);
 
 // Giyinme odası kapısı: ebeveyn yatak odasına doğru açılmış kapı kanadı
 {
   const hinge = new THREE.Group();
-  hinge.position.set(4.6 + INT / 2, 0, 1.0);
+  hinge.position.set(4.85 + INT / 2, 0, 0.9);
   hinge.rotation.y = THREE.MathUtils.degToRad(65);
   box(-0.02, 0.02, 0, 2.05, 0, 0.8, new THREE.MeshStandardMaterial({ color: 0xa07850 }), hinge);
   box(0.02, 0.06, 1.0, 1.04, 0.66, 0.74, M.frame, hinge); // kol
@@ -179,14 +180,14 @@ wall('x', 8.1, 4.1, 7.9, INT, [[5.0, 0.9, 'door']]);
 }
 
 // ---- Balcony railings ----
-rail('z', 7.9, 11.2, 13.2); rail('x', 13.2, 4.1, 7.9);
-rail('x', 15.35, 0, 4.1); rail('z', 0, 15, 15.35); rail('z', 4.1, 15, 15.35);
-rail('z', -0.32, 9.5, 11.0); rail('x', 9.5, -0.32, 0); rail('x', 11.0, -0.32, 0);
+rail('z', 7.85, 14.4, 17.0); rail('x', 17.0, 4.85, 7.85); rail('z', 4.85, 15.4, 17.0);
+rail('x', 15.75, 0, 4.85); rail('z', 0, 15.4, 15.75);
+rail('z', -0.35, 8.9, 10.4); rail('x', 8.9, -0.35, 0); rail('x', 10.4, -0.35, 0);
 
 // Entrance marker
 {
   const d = document.createElement('div'); d.className = 'lbl giris'; d.innerHTML = '<b>Giriş ▶</b>';
-  const o = new CSS2DObject(d); o.position.set(8.7, 0.1, 6.7); home.add(o); labels.push(o);
+  const o = new CSS2DObject(d); o.position.set(8.65, 0.1, 7.4); home.add(o); labels.push(o);
 }
 
 // ---- Camera / controls ----
