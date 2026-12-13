@@ -38,7 +38,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 const H = 2.8, DH = 2.1, WS = 0.9, WT = 2.2, GD = 2.3; // wall, door, window sill/top, glass door
-const EXT = 0.22, INT = 0.12;
+const EXT = 0.22, INT = 0.12, FG = 2.6; // FG: boydan cam üst kotu
+const W = 7.85; const mx = x => W - x; // planı soldan sağa aynala (salon sağda, mutfak solda)
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xeef0ea);
@@ -95,6 +96,7 @@ function box(x1, x2, y1, y2, z1, z2, mat, parent = walls) {
 // Axis-aligned wall. dir 'x' = runs along x at z=c; 'z' = runs along z at x=c.
 // ops: [center, width, type]  type: door | win | gdoor | open
 function wall(dir, c, a1, a2, t, ops = [], h = H, mat = M.wall) {
+  if (dir === 'z') c = mx(c); else { [a1, a2] = [mx(a2), mx(a1)]; ops = ops.map(([m, w, ty]) => [mx(m), w, ty]); }
   const piece = (a, b, y1, y2, m = mat, tt = t) => {
     if (b - a <= 0.001 || y2 - y1 <= 0.001) return;
     if (dir === 'x') box(a, b, y1, y2, c - tt / 2, c + tt / 2, m);
@@ -106,6 +108,7 @@ function wall(dir, c, a1, a2, t, ops = [], h = H, mat = M.wall) {
     piece(cur, s, 0, h);
     if (type === 'door') piece(s, e, DH, h);
     if (type === 'win') { piece(s, e, 0, WS); piece(s, e, WT, h); piece(s, e, WS, WT, M.glass, 0.03); }
+    if (type === 'full') { piece(s, e, FG, h); piece(s, e, 0.02, FG, M.glass, 0.03); }
     if (type === 'gdoor') { piece(s, e, GD, h); piece(s, e, 0.02, GD, M.glass, 0.03); }
     if (type === 'front') { piece(s, e, DH, h); piece(s, s + w * 0.92, 0, DH, M.door, 0.06); }
     cur = e;
@@ -116,6 +119,7 @@ const rail = (dir, c, a1, a2) => wall(dir, c, a1, a2, 0.05, [], 1.0, M.rail);
 
 const labels = [];
 function room(name, area, x1, x2, z1, z2, mat, label = true, cls = '') {
+  [x1, x2] = [mx(x2), mx(x1)];
   const f = new THREE.Mesh(new THREE.PlaneGeometry(x2 - x1, z2 - z1), mat);
   f.rotation.x = -Math.PI / 2;
   f.position.set((x1 + x2) / 2, 0.01, (z1 + z2) / 2);
@@ -149,11 +153,11 @@ room('Balkon 1', '0,48', -0.35, 0, 8.9, 10.4, M.balc, false);
 
 // ---- Exterior walls ----
 wall('x', 0, 0, 7.85, EXT, [[1.4, 1.4, 'win'], [3.85, 0.6, 'win'], [6.35, 1.6, 'win']]);
-wall('z', 0, 0, 15.4, EXT, [[2.0, 1.4, 'win'], [6.4, 1.4, 'win'], [9.65, 0.8, 'gdoor'], [12.5, 2.0, 'win']]);
-wall('z', 7.85, 0, 14.4, EXT, [[1.7, 1.4, 'win'], [4.6, 0.6, 'win'], [7.4, 1.0, 'front'], [11.8, 1.2, 'win']]);
-wall('x', 14.4, 4.85, 7.85, EXT, [[5.6, 0.9, 'gdoor'], [7.0, 1.2, 'win']]);
+wall('z', 0, 0, 15.4, EXT, [[2.0, 1.4, 'win'], [6.4, 1.4, 'win'], [9.65, 1.2, 'full']]);
+wall('z', 7.85, 0, 14.4, EXT, [[1.7, 1.4, 'win'], [4.6, 0.6, 'win'], [7.4, 1.0, 'front']]);
+wall('x', 14.4, 4.85, 7.85, EXT, [[5.55, 0.9, 'full'], [6.75, 1.4, 'full']]);
 wall('z', 4.85, 14.4, 15.4, EXT);
-wall('x', 15.4, 0, 4.85, EXT, [[2.4, 2.6, 'gdoor']]);
+wall('x', 15.4, 0, 4.85, EXT, [[1.25, 1.9, 'full'], [3.2, 1.9, 'full']]);
 
 // ---- Interior walls ----
 wall('z', 2.85, 0, 2.6, INT);
@@ -172,8 +176,8 @@ wall('x', 9.6, 4.85, 7.85, INT, [[6.0, 0.9, 'door']]);
 // Giyinme odası kapısı: ebeveyn yatak odasına doğru açılmış kapı kanadı
 {
   const hinge = new THREE.Group();
-  hinge.position.set(4.85 + INT / 2, 0, 0.9);
-  hinge.rotation.y = THREE.MathUtils.degToRad(65);
+  hinge.position.set(mx(4.85 + INT / 2), 0, 0.9);
+  hinge.rotation.y = THREE.MathUtils.degToRad(-65);
   box(-0.02, 0.02, 0, 2.05, 0, 0.8, new THREE.MeshStandardMaterial({ color: 0xa07850 }), hinge);
   box(0.02, 0.06, 1.0, 1.04, 0.66, 0.74, M.frame, hinge); // kol
   walls.add(hinge);
@@ -186,8 +190,8 @@ rail('z', -0.35, 8.9, 10.4); rail('x', 8.9, -0.35, 0); rail('x', 10.4, -0.35, 0)
 
 // Entrance marker
 {
-  const d = document.createElement('div'); d.className = 'lbl giris'; d.innerHTML = '<b>Giriş ▶</b>';
-  const o = new CSS2DObject(d); o.position.set(8.65, 0.1, 7.4); home.add(o); labels.push(o);
+  const d = document.createElement('div'); d.className = 'lbl giris'; d.innerHTML = '<b>◀ Giriş</b>';
+  const o = new CSS2DObject(d); o.position.set(mx(8.65), 0.1, 7.4); home.add(o); labels.push(o);
 }
 
 // ---- Camera / controls ----
