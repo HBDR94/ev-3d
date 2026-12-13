@@ -132,7 +132,7 @@ function room(name, area, x1, x2, z1, z2, mat, label = true, cls = '') {
 
 // ---- Floors (x: west→east, z: north→south, metres) ----
 room('Yatak Odası 1', '11,07', 0, 2.9, 0, 3.8, M.wood);
-room('Kapalı Balkon', '4,18', 2.9, 4.6, 0, 2.4, M.tile);
+room('Giyinme Odası', '4,18', 2.9, 4.6, 0, 2.4, M.wood);
 room('Ebeveyn Yatak', '10,78', 4.6, 7.9, 0, 3.3, M.wood);
 room('Koridor', '4,27', 2.9, 4.1, 2.4, 7.5, M.hall);
 room('', '', 4.1, 4.6, 2.4, 3.3, M.hall, false);
@@ -147,7 +147,7 @@ room('Balkon 2', '1,19', 0, 4.1, 15, 15.35, M.balc, false);
 room('Balkon 1', '0,48', -0.32, 0, 9.5, 11.0, M.balc, false);
 
 // ---- Exterior walls ----
-wall('x', 0, 0, 7.9, EXT, [[1.45, 1.4, 'win'], [3.75, 1.0, 'win'], [6.25, 1.6, 'win']]);
+wall('x', 0, 0, 7.9, EXT, [[1.45, 1.4, 'win'], [3.75, 0.6, 'win'], [6.25, 1.6, 'win']]);
 wall('z', 0, 0, 15, EXT, [[1.9, 1.4, 'win'], [5.65, 1.4, 'win'], [10.25, 0.8, 'gdoor'], [12.8, 1.8, 'win']]);
 wall('z', 7.9, 0, 11.2, EXT, [[1.65, 1.4, 'win'], [4.3, 0.6, 'win'], [6.7, 1.0, 'front'], [9.65, 1.2, 'win']]);
 wall('x', 11.2, 4.1, 7.9, EXT, [[4.9, 0.9, 'gdoor'], [6.7, 1.4, 'win']]);
@@ -167,6 +167,16 @@ wall('x', 5.3, 4.1, 7.9, INT);
 wall('x', 7.5, 0, 2.9, INT);
 wall('z', 4.1, 8.1, 11.2, INT);
 wall('x', 8.1, 4.1, 7.9, INT, [[5.0, 0.9, 'door']]);
+
+// Giyinme odası kapısı: ebeveyn yatak odasına doğru açılmış kapı kanadı
+{
+  const hinge = new THREE.Group();
+  hinge.position.set(4.6 + INT / 2, 0, 1.0);
+  hinge.rotation.y = THREE.MathUtils.degToRad(65);
+  box(-0.02, 0.02, 0, 2.05, 0, 0.8, new THREE.MeshStandardMaterial({ color: 0xa07850 }), hinge);
+  box(0.02, 0.06, 1.0, 1.04, 0.66, 0.74, M.frame, hinge); // kol
+  walls.add(hinge);
+}
 
 // ---- Balcony railings ----
 rail('z', 7.9, 11.2, 13.2); rail('x', 13.2, 4.1, 7.9);
